@@ -1,0 +1,37 @@
+<!--
+README RÁPIDO - João Gabriel - Portfólio + Storage
+
+Como usar:
+1. Salve este arquivo como `index.html` localmente.
+2. No bloco <script type="module"> procure a seção "CONFIGURAÇÃO DO FIREBASE" e cole suas credenciais (apiKey, authDomain, ...).
+   Exemplo:
+   const firebaseConfig = {
+     apiKey: "SUA_API_KEY",
+     authDomain: "SEU_AUTH_DOMAIN",
+     projectId: "SEU_PROJECT_ID",
+     storageBucket: "SEU_STORAGE_BUCKET",
+     messagingSenderId: "SEU_SENDER_ID",
+     appId: "SEU_APP_ID"
+   };
+
+3. O projeto usa o Firebase Web SDK (modular) via CDN (v11.0.0). Você pode atualizar a versão nas tags import se desejar.
+4. Para testes locais, abra `index.html` em um servidor local (ex: `npx serve .` ou `python -m http.server 8000`) porque imports ES Modules exigem ambiente HTTP.
+5. Para publicação, use Firebase Hosting, Vercel ou Netlify.
+6. Segurança: este exemplo não implementa autenticação. Ajuste as regras do Firebase Storage para proteger seus dados em produção.
+
+Funcionalidades incluídas:
+- Página Home com destaque "João Gabriel" e navegação para Portfólio, Storage e Contato.
+- Portfólio com cards de projetos (exemplos).
+- Painel Storage: upload (drag & drop), barra de progresso, listagem com download/excluir.
+- Integração com Firebase Storage usando API modular (getStorage, ref, uploadBytesResumable...).
+- Tema claro/escuro e troca de idioma (pt/en) salvos em localStorage.
+- Pequenas animações com AOS.js, toasts simples e responsividade.
+
+Exemplo de snippet Firebase pedido no enunciado (compatibilidade para quem conhece a versão antiga):
+// Configuração do Firebase
+// const firebaseConfig = { ... };
+// firebase.initializeApp(firebaseConfig);
+// const storage = firebase.storage();
+
+OBS: O código abaixo usa a API modular (recomendado) em vez da API namespaced mostrada acima. Mantive o comentário acima para compatibilidade com seu pedido.
+-->

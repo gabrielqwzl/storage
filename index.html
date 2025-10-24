@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>João Gabriel — Portfólio & Storage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0D0D0D; --card:#121212; --text:#FFFFFF; --muted:#BDBDBD; --accent:#E63946; --glass: rgba(255,255,255,0.03);
+      --radius:14px; --transition:300ms;
+      --max-width:1100px;
+    }
+    [data-theme="light"]{
+      --bg:#F7F7F9; --card:#FFFFFF; --text:#0D0D0D; --muted:#475569; --glass: rgba(13,13,13,0.04);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{margin:0;font-family:Poppins, Inter, system-ui, -apple-system, 'Segoe UI', Roboto; background:var(--bg); color:var(--text); -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;}
+
+    header{position:fixed;top:0;left:0;right:0;height:72px;display:flex;align-items:center;justify-content:center;backdrop-filter: blur(6px);z-index:50}
+    .nav-wrap{width:100%;max-width:var(--max-width);display:flex;align-items:center;justify-content:space-between;padding:12px 20px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand h1{font-size:20px;margin:0}
+    nav{display:flex;gap:10px;align-items:center}
+    .btn{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 12px;border-radius:10px;cursor:pointer;transition:all var(--transition)}
+    .btn:hover{transform:translateY(-3px)}
+    .accent{background:linear-gradient(90deg,var(--accent),#ff6b6b);color:#fff;border:none}
+
+    main{padding-top:96px;max-width:var(--max-width);margin:0 auto;padding-left:20px;padding-right:20px}
+    .hero{display:grid;grid-template-columns:1fr;gap:20px;align-items:center;padding:36px 0}
+    .hero .intro{padding:28px;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);border-radius:18px}
+    .hero h2{font-size:36px;margin:0 0 8px}
+    .subtitle{color:var(--muted);margin:0 0 16px}
+
+    .nav-buttons{display:flex;gap:10px;margin-top:18px}
+
+    /* Portfolio */
+    .portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.4);transition:transform var(--transition), box-shadow var(--transition)}
+    .card:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(0,0,0,0.6)}
+    .tech{font-size:12px;color:var(--muted);margin-top:8px}
+    .card a{color:var(--accent);text-decoration:none}
+
+    /* Storage */
+    .storage{display:grid;grid-template-columns:1fr 360px;gap:20px}
+    .upload-box{border:2px dashed rgba(255,255,255,0.06);padding:20px;border-radius:12px;min-height:160px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px}
+    .progress{height:10px;border-radius:8px;background:rgba(255,255,255,0.04);overflow:hidden}
+    .progress > i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--accent),#ff6b6b);transition:width 300ms}
+    .file-list{max-height:420px;overflow:auto}
+    .file-item{display:flex;align-items:center;justify-content:space-between;padding:10px;border-bottom:1px solid rgba(255,255,255,0.02)}
+    .file-meta{display:flex;gap:12px;align-items:center}
+    .small{font-size:12px;color:var(--muted)}
+
+    /* Contact */
+    .contact-form{display:grid;gap:12px}
+    input,textarea,select{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px;border-radius:8px;color:var(--text)}
+    textarea{min-height:120px}
+
+    footer{margin-top:40px;padding:30px 20px;color:var(--muted);text-align:center}
+
+    /* Responsive */
+    @media (max-width:1000px){.portfolio-grid{grid-template-columns:repeat(2,1fr)}.storage{grid-template-columns:1fr}}
+    @media (max-width:640px){.portfolio-grid{grid-template-columns:1fr}.hero h2{font-size:28px}.brand h1{font-size:18px}.nav-wrap{padding:8px}}
+
+    /* small helpers */
+    .hide-mobile{display:inline-flex}
+    @media (max-width:480px){.hide-mobile{display:none}}
+
+    /* toast */
+    .toast{position:fixed;right:18px;bottom:18px;background:var(--card);padding:12px 16px;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,0.6);display:flex;gap:10px;align-items:center}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="6" fill="url(#g)"/></svg>
+        <div>
+          <h1>João Gabriel</h1>
+          <div class="small">Desenvolvedor Backend</div>
+        </div>
+      </div>
+
+      <nav>
+        <button class="btn" data-nav="home">Home</button>
+        <button class="btn" data-nav="portfolio">Portfólio</button>
+        <button class="btn" data-nav="storage">Storage</button>
+        <button class="btn" data-nav="contact">Contato</button>
+        <button id="themeToggle" class="btn">Tema</button>
+        <select id="langSel" class="btn" style="padding:6px 8px">
+          <option value="pt">PT</option>
+          <option value="en">EN</option>
+        </select>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="home" class="hero" data-aos="fade-up">
+      <div class="intro card">
+        <h2>João Gabriel</h2>
+        <p class="subtitle">Desenvolvedor Backend </p>
+        <p>Sou especialista em Java, criação de APIs REST, integração com bancos de dados relacionais (MySQL/Postgres) e otimização de sistemas. Tenho experiência em arquiteturas escaláveis, testes automatizados e deploy contínuo.</p>
+        <div class="nav-buttons">
+          <button class="btn accent" data-nav="portfolio">Ver Portfólio</button>
+          <button class="btn" data-nav="storage">Abrir Storage</button>
+        </div>
+      </div>
+
+      <div data-aos="fade-left">
+        <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=900&auto=format&fit=crop&crop=faces" alt="foto" style="width:100%;border-radius:12px;max-height:360px;object-fit:cover">
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio" style="padding:30px 0" data-aos="fade-up">
+      <h3>Projetos de Backend</h3>
+      <div class="portfolio-grid" id="projects">
+        <!-- project cards injected by JS -->
+      </div>
+    </section>
+
+    <!-- STORAGE -->
+    <section id="storage" style="padding:30px 0" data-aos="fade-up">
+      <h3>Painel de Arquivos</h3>
+      <div class="storage">
+        <div>
+          <div class="card">
+            <div id="uploadBox" class="upload-box">
+              <div style="text-align:center">
+                <strong>Arraste e solte arquivos aqui</strong>
+                <div class="small">ou</div>
+                <input id="fileInput" type="file" multiple style="margin-top:10px">
+              </div>
+            </div>
+            <div style="margin-top:12px">
+              <div class="progress" aria-hidden="true"><i id="progBar"></i></div>
+              <div class="small" id="progText">Pronto</div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:14px">
+            <h4>Arquivos enviados</h4>
+            <div class="file-list" id="fileList">
+              <!-- files injected -->
+            </div>
+          </div>
+        </div>
+
+        <aside>
+          <div class="card">
+            <h4>Configuração</h4>
+            <p class="small">Cole suas credenciais Firebase no código (arquivo JS abaixo). Veja README no topo do HTML.</p>
+            <hr style="opacity:0.06">
+            <div style="display:flex;gap:8px;flex-direction:column">
+              <button class="btn accent" id="refreshList">Atualizar lista</button>
+              <button class="btn" id="clearLocal">Limpar preferências</button>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:12px">
+            <h4>Ajuda rápida</h4>
+            <p class="small">Use uploads moderados. Em produção, proteja seu Storage com regras e autenticação.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="padding:30px 0" data-aos="fade-up">
+      <h3>Contato</h3>
+      <div class="card contact-form">
+        <input id="cname" placeholder="Nome">
+        <input id="cemail" placeholder="Email">
+        <textarea id="cmsg" placeholder="Mensagem"></textarea>
+        <div style="display:flex;gap:8px">
+          <button class="btn accent" id="sendMsg">Enviar (simulado)</button>
+          <a class="btn" href="https://github.com/gabrielswzl" target="_blank">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/devgabriel" target="_blank">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> João Gabriel. Todos os direitos reservados.
+    </footer>
+  </main>
+
+  <!-- toast container -->
+  <div id="toastWrap" style="position:fixed;right:18px;bottom:18px;z-index:60"></div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/feather-icons"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <script type="module">
+    // ==========================
+    // CONFIGURAÇÃO DO FIREBASE
+    // ==========================
+    // Substitua pelas suas credenciais do Firebase
+    const firebaseConfig = {
+      apiKey: "SUA_API_KEY",
+      authDomain: "SEU_AUTH_DOMAIN",
+      projectId: "SEU_PROJECT_ID",
+      storageBucket: "SEU_STORAGE_BUCKET",
+      messagingSenderId: "SEU_SENDER_ID",
+      appId: "SEU_APP_ID"
+    };
+
+    // NOTE: usamos o SDK modular (v11+) via CDN. Atualize a versão nas imports se quiser.
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js';
+    import { getStorage, ref, uploadBytesResumable, getDownloadURL, listAll, deleteObject } from 'https://www.gstatic.com/firebasejs/11.0.0/firebase-storage.js';
+
+    // Inicializa Firebase
+    const app = initializeApp(firebaseConfig);
+    const storage = getStorage(app);
+
+    // ==========================
+    // UI + i18n + Theme
+    // ==========================
+    const state = {
+      lang: localStorage.getItem('lang') || 'pt',
+      theme: localStorage.getItem('theme') || 'dark'
+    };
+
+    document.documentElement.setAttribute('data-theme', state.theme === 'light' ? 'light' : 'dark');
+    document.getElementById('langSel').value = state.lang;
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.getElementById('themeToggle').addEventListener('click', ()=>{
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('theme', state.theme);
+      document.documentElement.setAttribute('data-theme', state.theme === 'light' ? 'light' : 'dark');
+      toast('Tema alterado');
+    });
+
+    document.getElementById('langSel').addEventListener('change',(e)=>{
+      state.lang = e.target.value; localStorage.setItem('lang', state.lang); toast('Idioma alterado');
+      applyI18n();
+    });
+
+    function applyI18n(){
+      // Simples i18n: substitui textos mínimos. Amplie conforme necessário.
+      const strings = {
+        pt:{ 'Ver Portfólio':'Ver Portfólio', 'Abrir Storage':'Abrir Storage', 'Arraste e solte arquivos aqui':'Arraste e solte arquivos aqui', 'Pronto':'Pronto', 'Arquivos enviados':'Arquivos enviados', 'Enviar (simulado)':'Enviar (simulado)' },
+        en:{ 'Ver Portfólio':'View Portfolio', 'Abrir Storage':'Open Storage', 'Arraste e solte arquivos aqui':'Drag & drop files here', 'Pronto':'Ready', 'Arquivos enviados':'Uploaded files', 'Enviar (simulado)':'Send (simulated)' }
+      };
+      document.querySelectorAll('[data-nav]').forEach(el=>{
+        // nothing to change here but kept for pattern
+      });
+      // quick replacements
+      document.querySelectorAll('.upload-box strong').forEach(n=>n.textContent = strings[state.lang]['Arraste e solte arquivos aqui']);
+      document.getElementById('progText').textContent = strings[state.lang]['Pronto'];
+      document.querySelectorAll('button[data-nav="portfolio"]').forEach(b=>b.textContent = strings[state.lang]['Ver Portfólio']);
+      document.querySelectorAll('button[data-nav="storage"]').forEach(b=>b.textContent = strings[state.lang]['Abrir Storage']);
+      document.getElementById('sendMsg').textContent = strings[state.lang]['Enviar (simulado)'];
+      document.querySelector('section#storage h3').textContent = strings[state.lang]['Arquivos enviados'] ? 'Painel de Arquivos' : 'Painel de Arquivos';
+    }
+    applyI18n();
+
+    // ==========================
+    // Navigation
+    // ==========================
+    document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',(e)=>{
+      const id = e.currentTarget.getAttribute('data-nav');
+      document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+    }));
+
+    // ==========================
+    // Simple toast
+    // ==========================
+    function toast(msg, timeout=3000){
+      const wrap = document.getElementById('toastWrap');
+      const el = document.createElement('div'); el.className='toast'; el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(()=>{el.style.opacity=0;el.style.transform='translateY(6px)';}, timeout-400);
+      setTimeout(()=>el.remove(), timeout);
+    }
+
+    // ==========================
+    // Portfolio (exemplos)
+    // ==========================
+    const projects = [
+      {name:'API de Pagamentos',desc:'API REST em Java Spring Boot para processamento de pagamentos e conciliação.',tech:['Java','Spring Boot','MySQL'],link:'#'},
+      {name:'Serviço de Autenticação',desc:'Microserviço de autenticação JWT e OAuth2.',tech:['Java','Spring Security','Postgres'],link:'#'},
+      {name:'ETL de Dados',desc:'Pipelines de ETL para processamento noturno e carregamento em banco analítico.',tech:['Java','Kafka','MySQL'],link:'#'}
+    ];
+    const projectsWrap = document.getElementById('projects');
+    projects.forEach(p=>{
+      const card = document.createElement('div'); card.className='card';
+      card.innerHTML = `<h4>${p.name}</h4><p>${p.desc}</p><div class="tech">${p.tech.join(' • ')}</div><div style="margin-top:10px"><a href="${p.link}" target="_blank">Ver no GitHub</a></div>`;
+      projectsWrap.appendChild(card);
+    });
+
+    // ==========================
+    // STORAGE: upload, list, download, delete
+    // ==========================
+    const fileInput = document.getElementById('fileInput');
+    const uploadBox = document.getElementById('uploadBox');
+    const progBar = document.getElementById('progBar');
+    const progText = document.getElementById('progText');
+    const fileListEl = document.getElementById('fileList');
+
+    // Helper to format date
+    function fmtDate(ts){ const d=new Date(ts); return d.toLocaleString(); }
+
+    // Upload function
+    async function uploadFile(file){
+      try{
+        const path = `uploads/${Date.now()}_${file.name}`;
+        const storageRef = ref(storage, path);
+        const uploadTask = uploadBytesResumable(storageRef, file);
+
+        progText.textContent = `Uploading ${file.name}...`;
+
+        return new Promise((resolve,reject)=>{
+          uploadTask.on('state_changed', (snapshot)=>{
+            const pct = Math.round((snapshot.bytesTransferred / snapshot.totalBytes) * 100);
+            progBar.style.width = pct + '%';
+            progText.textContent = `Upload ${pct}%`;
+          }, (err)=>{ console.error(err); toast('Erro no upload'); reject(err); }, async ()=>{
+            const url = await getDownloadURL(uploadTask.snapshot.ref);
+            progText.textContent = 'Concluído'; progBar.style.width='0%';
+            toast(`Upload concluído: ${file.name}`);
+            resolve({path, url, name:file.name, time:Date.now()});
+          });
+        });
+      }catch(err){console.error(err);toast('Erro');}
+    }
+
+    // Drag & drop
+    ['dragenter','dragover'].forEach(ev=>uploadBox.addEventListener(ev,e=>{e.preventDefault();e.stopPropagation();uploadBox.style.borderColor='var(--accent)'}));
+    ['dragleave','drop'].forEach(ev=>uploadBox.addEventListener(ev,e=>{e.preventDefault();e.stopPropagation();uploadBox.style.borderColor='rgba(255,255,255,0.06)'}));
+    uploadBox.addEventListener('drop', async (e)=>{ const files = Array.from(e.dataTransfer.files); for(const f of files){ await uploadFile(f); } listFiles(); });
+
+    fileInput.addEventListener('change', async (e)=>{ const files = Array.from(e.target.files); for(const f of files){ await uploadFile(f); } fileInput.value=''; listFiles(); });
+
+    // List files in 'uploads/'
+    async function listFiles(){
+      fileListEl.innerHTML = '<div class="small">Carregando...</div>';
+      try{
+        const listRef = ref(storage, 'uploads/');
+        const res = await listAll(listRef);
+        // res.items is array of references
+        if(!res.items.length){ fileListEl.innerHTML='<div class="small">Nenhum arquivo</div>'; return; }
+        fileListEl.innerHTML='';
+        for(const itemRef of res.items){
+          const url = await getDownloadURL(itemRef);
+          const metaName = itemRef.name;
+          const el = document.createElement('div'); el.className='file-item';
+          el.innerHTML = `<div class="file-meta"><div><strong>${metaName}</strong><div class="small">${metaName.split('_')[0] ? '' : ''}</div></div></div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <button class="btn" data-url="${url}" data-path="${itemRef.fullPath}">Baixar</button>
+              <button class="btn" data-del="${itemRef.fullPath}">Excluir</button>
+            </div>`;
+          fileListEl.appendChild(el);
+        }
+      }catch(err){console.error(err); fileListEl.innerHTML='<div class="small">Erro ao listar</div>'; toast('Erro ao listar arquivos')}
+    }
+
+    // Delegation for download / delete
+    fileListEl.addEventListener('click', async (e)=>{
+      const dl = e.target.closest('[data-url]');
+      const del = e.target.closest('[data-del]');
+      if(dl){ const url = dl.getAttribute('data-url'); const a = document.createElement('a'); a.href=url; a.download=''; a.target='_blank'; document.body.appendChild(a); a.click(); a.remove(); toast('Download iniciado'); }
+      if(del){ const path = del.getAttribute('data-del'); try{ await deleteObject(ref(storage, path)); toast('Arquivo excluído'); listFiles(); }catch(err){console.error(err); toast('Erro ao excluir'); } }
+    });
+
+    // Refresh list
+    document.getElementById('refreshList').addEventListener('click', ()=>listFiles());
+
+    // Clear local prefs
+    document.getElementById('clearLocal').addEventListener('click', ()=>{ localStorage.clear(); location.reload(); });
+
+    // Initial list
+    listFiles();
+
+    // Simulated contact
+    document.getElementById('sendMsg').addEventListener('click', ()=>{ const n=document.getElementById('cname').value||'—'; toast('Mensagem enviada (simulado) — ' + n); document.getElementById('cname').value='';document.getElementById('cemail').value='';document.getElementById('cmsg').value=''; });
+
+    // Init AOS and feather icons
+    AOS.init({duration:800,once:true});
+    feather.replace();
+  </script>
+</body>
+</html>
